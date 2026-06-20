@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv
 import requests
+from requests.exceptions import HTTPError
 
 load_dotenv()
 access_token = os.getenv("NOTION_TOKEN")
@@ -18,18 +19,47 @@ def get_headers():
 # HTTP methods
 
 def post(endpoint, data):
-    url = BASE_URL + endpoint
-    response = requests.post(url, headers=get_headers(), json=data)
-    return response.json()
+    try:
+        url = BASE_URL + endpoint
+        response = requests.post(
+            url, headers=get_headers(), json=data, timeout=10)
+        response.raise_for_status()
+        return response.json()
+
+    except HTTPError as e:
+        if e.response is not None:
+            print(
+                f"Error {e.response.status_code}: {e.response.json().get('message')}")
+    except requests.exceptions.ConnectionError:
+        print("Network error: could not reach Notion. Check your internet connection.")
 
 
 def patch(endpoint, data):
-    url = BASE_URL + endpoint
-    response = requests.patch(url, headers=get_headers(), json=data)
-    return response.json()
+    try:
+        url = BASE_URL + endpoint
+        response = requests.patch(
+            url, headers=get_headers(), json=data, timeout=10)
+        response.raise_for_status()
+        return response.json()
+
+    except HTTPError as e:
+        if e.response is not None:
+            print(
+                f"Error {e.response.status_code}: {e.response.json().get('message')}")
+    except requests.exceptions.ConnectionError:
+        print("Network error: could not reach Notion. Check your internet connection.")
 
 
 def delete(endpoint):
-    url = BASE_URL + endpoint
-    response = requests.delete(url, headers=get_headers())
-    return response.json()
+    try:
+        url = BASE_URL + endpoint
+        response = requests.delete(url, headers=get_headers(), timeout=10)
+        response.raise_for_status()
+        return response.json()
+
+    except HTTPError as e:
+        if e.response is not None:
+            print(
+                f"Error {e.response.status_code}: {e.response.json().get('message')}")
+    except requests.exceptions.ConnectionError:
+        print("Network error: could not reach Notion. Check your internet connection.")

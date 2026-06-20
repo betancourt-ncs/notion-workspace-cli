@@ -1,3 +1,5 @@
 .venv
 .env
 __pycache__
+notion_cli.egg-info/
+notion.egg-info/
