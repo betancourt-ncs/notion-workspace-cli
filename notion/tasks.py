@@ -2,12 +2,11 @@ import os
 from notion import client
 from dotenv import load_dotenv
 
-
 load_dotenv()
 database_id = os.getenv("NOTION_DATABASE_ID")
 
-# CRUD tasks
 
+# CRUD tasks
 
 def list_tasks():
     raw_response = client.post(f"/databases/{database_id}/query", {})
@@ -41,3 +40,44 @@ def add_task(task_name):
     }
 
     return client.post("/pages", payload)
+
+
+def update_task(task_name, status):
+    raw_response = client.post(f"/databases/{database_id}/query", {})
+    results_field = raw_response["results"]
+    status_options = ["Not started", "In progress", "Done"]
+
+    if status not in status_options:
+        print("Invalid status. "
+              "Please try listing task as 'Not started', 'In progress', or 'Done'")
+        return
+
+    for page in results_field:
+        page_name = page["properties"]["Name"]["title"][0]["plain_text"]
+        if page_name == task_name:
+            page_id = page["id"]
+            payload = {
+                "properties": {
+                    "Status": {
+                        "status": {
+                            "name": status
+                        }
+                    }
+                }
+            }
+            return client.patch(f"/pages/{page_id}", payload)
+    else:
+        print("Task not found")
+
+
+def delete_task(task_name):
+    raw_response = client.post(f"/databases/{database_id}/query", {})
+    results_field = raw_response["results"]
+
+    for page in results_field:
+        page_name = page["properties"]["Name"]["title"][0]["plain_text"]
+        if page_name == task_name:
+            page_id = page["id"]
+            return client.delete(f"/blocks/{page_id}")
+    else:
+        print("Task not found")
