@@ -12,6 +12,7 @@ def list_tasks():
     raw_response = client.post(f"/databases/{database_id}/query", {})
     if raw_response is None:
         return
+
     results_field = raw_response["results"]
     result = []
 
@@ -48,6 +49,7 @@ def update_task(task_name, status):
     raw_response = client.post(f"/databases/{database_id}/query", {})
     if raw_response is None:
         return
+
     results_field = raw_response["results"]
     status_options = ["Not started", "In progress", "Done"]
 
@@ -75,7 +77,6 @@ def update_task(task_name, status):
             break
     else:
         print("Task not found")
-
         return
     return result
 
@@ -84,6 +85,7 @@ def delete_task(task_name):
     raw_response = client.post(f"/databases/{database_id}/query", {})
     if raw_response is None:
         return
+
     results_field = raw_response["results"]
 
     for page in results_field:

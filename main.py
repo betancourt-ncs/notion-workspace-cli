@@ -12,7 +12,7 @@ def main():
 
     user_command = sys.argv[1].strip().lower()
 
-# Listing tasks
+    # Listing tasks
     if user_command == "list":
         task_list = tasks.list_tasks()
 
@@ -22,7 +22,7 @@ def main():
         else:
             print("No tasks found.")
 
-# Adding a task
+    # Adding a task
     elif user_command == "add":
         if len(sys.argv) < 3:
             print("Please provide a task name. Usage: notion add 'Task name'")
@@ -31,7 +31,7 @@ def main():
         tasks.add_task(sys.argv[2].strip())
         print("Task added.")
 
-# Updating a task
+    # Updating a task
     elif user_command == "update":
         if len(sys.argv) < 4:
             print(
@@ -44,7 +44,7 @@ def main():
         if result:
             print("Task updated.")
 
-# Deleting a task
+    # Deleting a task
     elif user_command == "delete":
         if len(sys.argv) < 3:
             print("Please provide a task name. Usage: notion delete 'Task name'")
