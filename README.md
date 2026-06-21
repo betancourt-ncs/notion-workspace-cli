@@ -1,6 +1,6 @@
 # Notion Workspace CLI
 
-A Python integration for driving a Notion workspace programmatically from any terminal or CLI. Authenticated requests read from and write to a live Notion database, eliminating context-switching for developers and knowledge workers who prefer to stay in their terminal environment.
+A Python integration for driving a Notion workspace programmatically from any CLI. Authenticated requests read from and write to a live Notion database, eliminating context-switching for developers and knowledge workers who prefer to stay in their terminal environment.
 
 ---
 
