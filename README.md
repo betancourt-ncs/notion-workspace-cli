@@ -49,9 +49,9 @@ notion-cli/
 ```
 
 Separation of concerns: 
-`client.py` handles how to talk to the API 
-`tasks.py` handles what to do with it
-`main.py` handles what the user typed
+- `client.py` handles how to talk to the API 
+- `tasks.py` handles what to do with it
+- `main.py` handles what the user typed
 
 ---
 
